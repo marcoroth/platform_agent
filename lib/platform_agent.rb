@@ -1,11 +1,14 @@
 require "user_agent"
+require "forwardable"
 
 class PlatformAgent
+  extend Forwardable
+
   def initialize(user_agent_string)
     self.user_agent_string = user_agent_string
   end
 
-  delegate :browser, :version, :product, :os, to: :user_agent
+  def_delegators :user_agent, :browser, :version, :product, :os
 
   def desktop?
     !mobile?
